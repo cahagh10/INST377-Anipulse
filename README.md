@@ -5,8 +5,11 @@
 
 
 - Who are the stakeholders?
+
 Animation Fans & Community Members: Individuals looking for personalized tracking, regional streaming availability, and a way to discover niche or trending animated content.
+
 Content Creators & Reviewers: Digital creators needing aggregated data, trend metrics, and visual statistics for reviews, video essays, or editorial content.
+
 Media Researchers & Analysts: Individuals studying animation industry shifts, studio outputs, and cross-cultural media consumption.
 
 -- Developer Manual--
