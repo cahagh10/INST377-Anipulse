@@ -1,0 +1,93 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniPulse | Home & Live Animation Pulse</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/index.html" class="brand-logo">Ani<span>Pulse</span></a>
+      <ul class="nav-links">
+        <li><a href="/index.html" class="active">Home</a></li>
+        <li><a href="/discover.html">Discover</a></li>
+        <li><a href="/studios.html">Studios & Sources</a></li>
+        <li><a href="/watchlist.html">Watchlist</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/help.html">Help</a></li>
+      </ul>
+      <form class="global-search-form" id="globalSearchForm">
+        <input type="text" id="globalSearchInput" placeholder="Quick search anime..." />
+        <button type="submit" class="btn btn-primary">Go</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner Carousel (Library 1: Swiper.js) -->
+    <section class="hero-section">
+      <div class="swiper heroSwiper">
+        <div class="swiper-wrapper" id="heroCarouselWrapper">
+          <div class="swiper-slide hero-slide">
+            <div>
+              <span class="badge">Loading Seasonal Pulse...</span>
+              <h1>Fetching Trending Animation Data</h1>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- Main 3-Column Dashboard -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Interactive Genre & Studio Filters -->
+      <aside class="panel">
+        <h2>Quick Filters</h2>
+        <div class="filter-group">
+          <strong>Genres</strong>
+          <label><input type="checkbox" class="home-genre-cb" value="1" /> Action</label>
+          <label><input type="checkbox" class="home-genre-cb" value="10" /> Fantasy</label>
+          <label><input type="checkbox" class="home-genre-cb" value="24" /> Sci-Fi</label>
+          <label><input type="checkbox" class="home-genre-cb" value="8" /> Drama</label>
+          <label><input type="checkbox" class="home-genre-cb" value="4" /> Comedy</label>
+        </div>
+        <button id="applyHomeFiltersBtn" class="btn btn-primary" style="width: 100%;">Filter Dashboard</button>
+      </aside>
+
+      <!-- Middle Column: Trending Titles & Live Industry Headlines -->
+      <section>
+        <div class="panel" style="margin-bottom: 1.75rem;">
+          <h2>Trending Seasonal Titles</h2>
+          <div class="card-grid" id="homeAnimeGrid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Live Animation Headlines & Industry Feed</h2>
+          <div class="news-list" id="homeNewsFeed"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Visual Mini-Chart (Library 2: Chart.js) -->
+      <aside class="panel">
+        <h2>Top 5 Trending Genres This Month</h2>
+        <canvas id="trendingGenresChart" width="280" height="280"></canvas>
+        <p class="media-card-meta" style="margin-top: 1rem;">
+          Aggregated real-time distribution from seasonal airing titles via Jikan v4.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    AniPulse &copy; 2026 — Centralized Animation Trends & Streaming Discovery Dashboard
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
