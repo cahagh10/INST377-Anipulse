@@ -62,39 +62,6 @@ Serverless API Proxy (/api): Node.js serverless functions hosted on Vercel (api/
 
 Cloud Persistence (Supabase): A managed PostgreSQL database storing the watchlists table, accessed via @supabase/supabase-js.
 
-Directory Structure
-
-anipulse/
-├── api/
-│   ├── anime.js              # GET proxy for Jikan API v4 (metadata & search)
-│   ├── news.js               # GET proxy for Mediastack API v1 (with Jikan fallback)
-│   └── watchlist.js          # GET, POST, DELETE endpoints for Supabase watchlists
-├── docs/
-│   └── DEVELOPER_MANUAL.md   # Technical Developer Manual (this document)
-├── public/
-│   ├── css/
-│   │   └── styles.css        # Cross-browser responsive stylesheet
-│   ├── js/
-│   │   ├── app.js            # Shared apiFetch() helper, addToWatchlist(), global search
-│   │   ├── home.js           # Swiper carousel, Chart.js genre doughnut, home feed
-│   │   ├── discover.js       # Catalog search, regional press filter, DB save toast
-│   │   ├── studios.js        # Studio bar chart, studio press filter, publisher list
-│   │   └── watchlist.js      # Supabase watchlist rendering, manual POST, DELETE
-│   ├── index.html            # Home & Live Animation Pulse
-│   ├── discover.html         # Discover & Regional Explorer
-│   ├── studios.html          # Studios & Media Sources Tracker
-│   ├── watchlist.html        # Saved Watchlist & Custom Alerts
-│   ├── about.html            # Project Mission & Architecture Overview
-│   └── help.html             # User Guide & FAQ Accordion
-├── tests/
-│   └── api.test.js           # Automated endpoint & payload verification tests
-├── supabase_schema.sql       # SQL DDL & RLS policies for Supabase setup
-├── package.json              # Node dependencies and scripts
-├── vercel.json               # URL rewrites and serverless routing config
-├── .env.example              # Template for required environment variables
-└── README.md                 # Project README & Developer Manual
-
-
 2. Local Installation & Dependency Setup
 
 Prerequisites
