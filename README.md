@@ -3,15 +3,15 @@
 
 # Key Features & Pages
 
-- Home & Live Pulse: Features an interactive Swiper.js hero carousel of top airing titles, quick genre filters, a Chart.js "Top 5 Trending Genres This Month" doughnut visualization, and a live animation press feed.
+- Home: Features an interactive Swiper.js hero carousel of top airing titles, quick genre filters, a Chart.js "Top 5 Trending Genres This Month" doughnut visualization, and a live animation press feed.
 
 - Discover: Enables franchise keyword searches, genre filtering, regional news toggles (US, JP, GB), and one-click saving to the Supabase database.
 
-- Sources Tracker: Compares average community ratings across major animation studios (MAPPA, Ufotable, Madhouse, Studio Ghibli, Kyoto Animation) alongside a verified entertainment press directory.
+- Studios: Compares average community ratings across major animation studios (MAPPA, Ufotable, Madhouse, Studio Ghibli, Kyoto Animation) alongside a verified entertainment press directory.
 
-- Watchlist Alerts: Provides full cloud-synced watchlist CRUD operations (GET, POST, DELETE) backed by Supabase and cross-references saved series with live industry news alerts.
+- Watchlist: Provides full cloud-synced watchlist CRUD operations (GET, POST, DELETE) backed by Supabase and cross-references saved series with live industry news alerts.
 
-About & Help Guide: Outlines the information problem, system architecture, getting-started steps, and an interactive FAQ accordion.
+About & Help: Outlines the information problem, system architecture, getting-started steps, and an interactive FAQ accordion.
 
 # Supporting Browsers
 - Google Chrome - Windows, macOS, Linux
@@ -56,11 +56,11 @@ anipulse/
 
 AniPulse follows a decoupled Jamstack / Serverless architecture deployed on Vercel:
 
-Client Front-End (/public): Static semantic HTML5 pages styled with anipulse.css and powered by modular vanilla ES6 scripts (/public/js/*.js). All external data requests are strictly routed through internal /api/* endpoints—never directly from the browser to third-party APIs.
+Client Front-End: Static semantic HTML5 pages styled with anipulse.css and powered by modular vanilla ES6 scripts (/public/js/*.js). All external data requests are strictly routed through internal /api/* endpoints—never directly from the browser to third-party APIs.
 
-Serverless API Proxy (/api): Node.js serverless functions hosted on Vercel (api/anime.js, api/news.js, api/watchlist.js). This layer hides secret environment keys, prevents HTTP/HTTPS mixed-content errors, sanitizes large third-party JSON responses, and communicates with Supabase.
+Serverless API Proxy: Node.js serverless functions hosted on Vercel (api/anime.js, api/news.js, api/watchlist.js). This layer hides secret environment keys, prevents HTTP/HTTPS mixed-content errors, sanitizes large third-party JSON responses, and communicates with Supabase.
 
-Cloud Persistence (Supabase): A managed PostgreSQL database storing the watchlists table, accessed via @supabase/supabase-js.
+Supabase: A managed PostgreSQL database storing the watchlists table, accessed via @supabase/supabase-js.
 
 2. Local Installation & Dependency Setup
 
@@ -72,7 +72,7 @@ Prerequisites
 - Mediastack Account (Optional): Free API access key (system automatically falls back to Jikan news if omitted)
 
 # Installation
-- Clone the repository: git clone https://github.com/<your-username>/anipulse.git
+- Clone the repository: https://github.com/cahagh10/INST377-Anipulse.git
 cd anipulse
 - Install Node.js dependencies: npm install
 - Initalize Supabase Data
@@ -95,19 +95,15 @@ Production Deployment (Vercel)
 Push your repository to GitHub.
 Import the repository into Vercel.
 In Vercel Project Settings → Environment Variables, add SUPABASE_URL, SUPABASE_ANON_KEY, and MEDIASTACK_API_KEY.
-Trigger a deployment (or run vercel --prod from the CLI). vercel.json automatically maps /api/* to serverless functions and serves /public/* as static web pages with clean URLs.
+Trigger a deployment (or run vercel --prod from the CLI). vercel.json automatically maps  to serverless functions and serves as static web pages with clean URLs.
 
 # Running Tests
-Running the Test Suite
 
 With your local server running (vercel dev on port 3000), open a second terminal and run:
 
-- Run Node's built-in test runner against live local endpoints
-npm test
-- Run tests in watch mode during active development
-npm run test:watch
-- Run backend API route & payload sanitization tests only
-npm run test:api
+- Run Node's built-in test runner against live local endpoints || npm test
+- Run tests in watch mode during active development || npm run test:watch
+- Run backend API route & payload sanitization tests only || npm run test:api
 
 Manual API Verification Commands (curl)
 
@@ -128,14 +124,14 @@ curl "http://localhost:3000/api/watchlist"
 # Server API Reference
 All internal endpoints reside under /api and return JSON responses formatted with { "status": "success" | "error", ... }.
 
-# Fetches seasonal or searched anime metadata from the external Jikan REST API (v4) and sanitizes payloads into lightweight objects for the front-end.
+It fetches seasonal or searched anime metadata from the external Jikan REST API (v4) and sanitizes payloads into lightweight objects for the front-end.
 
-Query Parameters:
-type (string, optional): "top" (default, fetches currently airing top anime) or "search".
-q (string, optional): Search keyword (e.g., Frieren).
-genre (string, optional): Comma-separated MyAnimeList genre IDs (e.g., 1 for Action, 10 for Fantasy).
-limit (number, optional): Number of items to return (default: 12).
-Success Response (200 OK):
+# Query Parameters:
+- type (string, optional): "top" (default, fetches currently airing top anime) or "search".
+- q (string, optional): Search keyword (e.g., Frieren).
+- genre (string, optional): Comma-separated MyAnimeList genre IDs (e.g., 1 for Action, 10 for Fantasy).
+- limit (number, optional): Number of items to return (default: 12).
+- Success Response (200 OK):
 {
   "status": "success",
   "data": [
@@ -178,7 +174,7 @@ Success Response (200 OK):
 
 # GET /api/news
 
-Proxies Mediastack API v1 (/v1/news) using the server-side MEDIASTACK_API_KEY to fetch entertainment/animation press articles. Automatically falls back to Jikan anime news if the Mediastack key is missing or quota-limited.
+It proxies Mediastack API v1 using the server-side MEDIASTACK_API_KEY to fetch entertainment/animation press articles. Automatically falls back to Jikan anime news if the Mediastack key is missing or quota-limited.
 
 Query Parameters:
 - keywords (string, optional): Search term (default: "anime").
@@ -218,9 +214,11 @@ Query Parameters:
 
 
 # GET /api/watchlist
-Retrieves all saved watchlist entries from the Supabase watchlists table, ordered by newest first (created_at DESC).
-Query Parameters: None.
-Success Response (200 OK):
+
+It retrieves all saved watchlist entries from the Supabase watchlists table, ordered by newest first.
+#Query Parameters: 
+- None.
+- Success Response (200 OK):
 
 {
   "status": "success",
@@ -259,14 +257,14 @@ Success Response (200 OK):
 
 Inserts a new anime bookmark or custom entry into the Supabase watchlists table.
 Request Body (application/json):
-anime_id (number, required): MyAnimeList ID (or generated integer for manual entries).
-title (string, required): Title of the animated series/film.
-studio (string, optional): Primary animation studio.
-score (number | null, optional): Rating score.
-image_url (string, optional): Poster image URL.
-status (string, optional): Watch status ("Watching", "Plan to Watch", "Completed").
-tags (string, optional): Comma-separated custom tags.
-Success Response (201 Created):
+- anime_id (number, required): MyAnimeList ID (or generated integer for manual entries).
+- title (string, required): Title of the animated series/film.
+- studio (string, optional): Primary animation studio.
+- score (number | null, optional): Rating score.
+- image_url (string, optional): Poster image URL.
+- status (string, optional): Watch status ("Watching", "Plan to Watch", "Completed").
+- tags (string, optional): Comma-separated custom tags.
+- Success Response (201 Created):
 {
   "status": "success",
   "source": "mediastack",
@@ -287,7 +285,8 @@ Success Response (201 Created):
 - Deletes a specific bookmarked entry from the Supabase watchlists table.
 Query Parameters:
 - id (UUID string, required): The primary key id of the row in public.watchlists.
-Success Response (200 OK):
+- Success Response (200 OK):
+
 {  "status": "success",
   "deletedId": "b3b1c2d4-5678-4abc-9def-1234567890ab"
 }
@@ -301,7 +300,7 @@ Success Response (200 OK):
 
 # Future Development Roadmap
 
-- Phase 1 — User Authentication (Supabase Auth): Integrate email/OAuth login via Supabase Auth and update RLS policies (auth.uid() = user_id) so each user maintains a private, personal watchlist.
--Phase 2 — PATCH /api/watchlist Inline Status Editing: Add a PATCH handler to api/watchlist.js and dropdown controls on watchlist.html so users can update a title's status (Plan to Watch → Watching → Completed) and edit personal notes without deleting and re-adding the entry.
-- Phase 3 — Kitsu API Fallback Integration: Wire up the Kitsu REST API (https://kitsu.io/api/edge) inside api/anime.js to supplement missing regional streaming availability links when Jikan returns empty streaming arrays.
-- Phase 4 — Server-Side Request Queue & Redis Caching: Implement a rate-limited request queue with exponential backoff for Jikan API calls to eliminate 429 errors during high-traffic bursts.
+- Would integrate email/OAuth login via Supabase Auth and update RLS policies (auth.uid() = user_id) so each user maintains a private, personal watchlist.
+-Might add a PATCH handler to api/watchlist.js and dropdown controls on watchlist.html so users can update a title's status (Plan to Watch → Watching → Completed) and edit personal notes without deleting and re-adding the entry.
+- We can wire up the Kitsu REST API inside anime.js to supplement missing regional streaming availability links when Jikan returns empty streaming arrays.
+- Then implement a rate-limited request queue with exponential backoff for Jikan API calls to eliminate 429 errors during high-traffic bursts.
