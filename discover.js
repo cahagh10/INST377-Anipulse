@@ -4,7 +4,6 @@ async function runDiscoverySearch(query = '', genre = '', region = 'us') {
   resultsGrid.innerHTML = '<p class="media-card-meta">Loading catalog...</p>';
 
   try {
-    // 1. Fetch filtered anime metadata via backend
     const params = new URLSearchParams({ type: 'search', limit: '9' });
     if (query) params.append('q', query);
     if (genre) params.append('genre', genre);
@@ -33,7 +32,6 @@ async function runDiscoverySearch(query = '', genre = '', region = 'us') {
       )
       .join('');
 
-    // 2. Fetch regional press updates via backend
     const lang = region === 'jp' ? 'ja' : 'en';
     const newsRes = await apiFetch(
       `/api/news?keywords=${encodeURIComponent(query || 'anime')}&country=${region}&language=${lang}`
