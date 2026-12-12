@@ -1,69 +1,55 @@
 <html>
 <head>
-
-  <title>AniPulse | Discover & Regional Explorer</title>
-  <link rel="stylesheet" href="anipluse.css" />
+  <title>AniPulse | Discover</title>
+  <link rel="stylesheet" href="anipluse.css">
 </head>
-<body>
+<body data-page="discover">
   <header class="site-header">
     <div class="nav-container">
-      <a href="/index.html" class="brand-logo">Ani<span>Pulse</span></a>
+      <a href="index.html" class="brand-logo">Ani<span>Pulse</span></a>
       <ul class="nav-links">
-        <li><a href="/index.html">Home</a></li>
-        <li><a href="/discover.html" class="active">Discover</a></li>
-        <li><a href="/studios.html">Studios & Sources</a></li>
-        <li><a href="/watchlist.html">Watchlist</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/help.html">Help</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="discover.html" class="active">Discover</a></li>
+        <li><a href="studios.html">Studios</a></li>
+        <li><a href="watchlist.html">Watchlist</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="help.html">Help</a></li>
       </ul>
     </div>
   </header>
 
   <main class="container">
-    <h1 style="margin-bottom: 0.5rem;">Discover & Regional News Explorer</h1>
-    <p class="media-card-meta" style="margin-bottom: 1.5rem;">
-      Search specific franchises, filter by genre or streaming region, and save titles directly to your Supabase watchlist.
-    </p>
-
     <form class="control-bar" id="discoverForm">
-      <input type="text" id="discoverQuery" placeholder="Search franchise (e.g., Frieren, Chainsaw Man)..." style="flex: 1; min-width: 220px;" />
+      <input type="text" id="discoverQuery" placeholder="Search franchise (e.g., Dragon Ball, Frieren)..." style="flex:1;" />
       <select id="discoverGenre">
         <option value="">All Genres</option>
         <option value="1">Action</option>
         <option value="2">Adventure</option>
         <option value="4">Comedy</option>
-        <option value="8">Drama</option>
         <option value="10">Fantasy</option>
         <option value="24">Sci-Fi</option>
       </select>
       <select id="discoverRegion">
-        <option value="us">Region: United States (EN)</option>
-        <option value="jp">Region: Japan (JA)</option>
-        <option value="gb">Region: United Kingdom (EN)</option>
+        <option value="us">Region: US (EN)</option>
+        <option value="jp">Region: JP (JA)</option>
+        <option value="gb">Region: UK (EN)</option>
       </select>
-      <button type="submit" class="btn btn-primary">Search & Filter</button>
+      <button type="submit" class="btn btn-primary">Search</button>
     </form>
 
-    <div id="toastBanner" style="display:none; background: var(--accent-success); color: #0b0f19; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; margin-bottom: 1.25rem;"></div>
-
-    <div class="dashboard-grid" style="grid-template-columns: 2fr 1fr;">
+    <div class="dashboard-grid two-col">
       <section class="panel">
-        <h2>Catalog Results & Metadata</h2>
+        <h2>Catalog Results</h2>
         <div class="card-grid" id="discoverResultsGrid"></div>
       </section>
-
       <aside class="panel">
-        <h2>Regional Streaming & Press Updates</h2>
+        <h2>Regional News</h2>
         <div class="news-list" id="discoverNewsList"></div>
       </aside>
     </div>
   </main>
 
-  <footer class="site-footer">
-    AniPulse &copy; 2026 — Powered by Jikan v4, Mediastack & Supabase
-  </footer>
-
-  <script src="/js/app.js"></script>
-  <script src="/js/discover.js"></script>
+  <footer class="site-footer">AniPulse &copy; 2026</footer>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,12 +1,8 @@
 {
   "name": "anipulse",
   "version": "1.0.0",
-  "description": "Centralized Animation Trends & Streaming Discovery Dashboard",
   "scripts": {
     "dev": "vercel dev",
     "start": "vercel dev"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.45.0"
   }
 }
