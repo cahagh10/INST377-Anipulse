@@ -19,7 +19,7 @@ About & Help Guide: Outlines the information problem, system architecture, getti
 - Apple - macOS
 - Microsoft Edge - Windows, macOS
   
--- Developer Manual--
+# Developer Manual
 
 AniPulse follows a decoupled Jamstack / Serverless architecture deployed on Vercel:
 
@@ -56,7 +56,7 @@ anipulse/
 
 AniPulse follows a decoupled Jamstack / Serverless architecture deployed on Vercel:
 
-Client Front-End (/public): Static semantic HTML5 pages styled with /public/css/styles.css and powered by modular vanilla ES6 scripts (/public/js/*.js). All external data requests are strictly routed through internal /api/* endpoints—never directly from the browser to third-party APIs.
+Client Front-End (/public): Static semantic HTML5 pages styled with anipulse.css and powered by modular vanilla ES6 scripts (/public/js/*.js). All external data requests are strictly routed through internal /api/* endpoints—never directly from the browser to third-party APIs.
 
 Serverless API Proxy (/api): Node.js serverless functions hosted on Vercel (api/anime.js, api/news.js, api/watchlist.js). This layer hides secret environment keys, prevents HTTP/HTTPS mixed-content errors, sanitizes large third-party JSON responses, and communicates with Supabase.
 
@@ -84,11 +84,10 @@ MEDIASTACK_API_KEY=your-mediastack-access-key
 JIKAN_BASE_URL=https://api.jikan.moe/v4
 KITSU_BASE_URL=https://kitsu.io/api/edge
 
-# Local Server Config
-
-run: npm run dev
-# Or directly via Vercel CLI:
-vercel dev
+Local Server Config
+- run: npm run dev
+Or directly via Vercel CLI:
+- vercel dev
 
 Front-End URL: http://localhost:3000
 Back-End API Base URL: http://localhost:3000/api
@@ -129,7 +128,7 @@ curl "http://localhost:3000/api/watchlist"
 # Server API Reference
 All internal endpoints reside under /api and return JSON responses formatted with { "status": "success" | "error", ... }.
 
-5.1 # Fetches seasonal or searched anime metadata from the external Jikan REST API (v4) and sanitizes payloads into lightweight objects for the front-end.
+# Fetches seasonal or searched anime metadata from the external Jikan REST API (v4) and sanitizes payloads into lightweight objects for the front-end.
 
 Query Parameters:
 type (string, optional): "top" (default, fetches currently airing top anime) or "search".
@@ -177,7 +176,6 @@ Success Response (200 OK):
   ]
 }
 
-
 # GET /api/news
 
 Proxies Mediastack API v1 (/v1/news) using the server-side MEDIASTACK_API_KEY to fetch entertainment/animation press articles. Automatically falls back to Jikan anime news if the Mediastack key is missing or quota-limited.
@@ -219,7 +217,7 @@ Query Parameters:
 }
 
 
-# 5.3 GET /api/watchlist
+# GET /api/watchlist
 Retrieves all saved watchlist entries from the Supabase watchlists table, ordered by newest first (created_at DESC).
 Query Parameters: None.
 Success Response (200 OK):
@@ -252,32 +250,6 @@ Success Response (200 OK):
       "published_at": "2026-12-10T14:30:00+00:00",
       "url": "https://example.com/article",
       "image": "https://example.com/thumb.jpg"
-    }
-  ]
-}
-
-
-5.3 GET /api/watchlist
-
-Retrieves all saved watchlist entries from the Supabase watchlists table, ordered by newest first (created_at DESC).
-
-Query Parameters: None.
-
-Success Response (200 OK):
-
-{
-  "status": "success",
-  "data": [
-    {
-      "id": "b3b1c2d4-5678-4abc-9def-1234567890ab",
-      "anime_id": 52991,
-      "title": "Frieren: Beyond Journey's End",
-      "studio": "Madhouse",
-      "score": 9.31,
-      "image_url": "https://cdn.myanimelist.net/images/anime/1015/138006l.webp",
-      "status": "Plan to Watch",
-      "tags": "Adventure, Drama",
-      "created_at": "2026-12-11T18:00:00.000Z"
     }
   ]
 }
@@ -309,128 +281,6 @@ Success Response (201 Created):
     }
   ]
 }
-
-
-5.3 GET /api/watchlist
-
-Retrieves all saved watchlist entries from the Supabase watchlists table, ordered by newest first (created_at DESC).
-
-Query Parameters: None.
-
-Success Response (200 OK):
-
-{
-  "status": "success",
-  "data": [
-    {
-      "id": "b3b1c2d4-5678-4abc-9def-1234567890ab",
-      "anime_id": 52991,
-      "title": "Frieren: Beyond Journey's End",
-      "studio": "Madhouse",
-      "score": 9.31,
-      "image_url": "https://cdn.myanimelist.net/images/anime/1015/138006l.webp",
-      "status": "Plan to Watch",
-      "tags": "Adventure, Drama",
-      "created_at": "2026-12-11T18:00:00.000Z"
-    }
-  ]
-}
-
-
-5.4 POST /api/watchlist
-
-Inserts a new anime bookmark or custom entry into the Supabase watchlists table.
-
-Request Body (application/json):
-
-anime_id (number, required): MyAnimeList ID (or generated integer for manual entries).
-
-title (string, required): Title of the animated series/film.
-
-studio (string, optional): Primary animation studio.
-
-score (number | null, optional): Rating score.
-
-image_url (string, optional): Poster image URL.
-
-status (string, optional): Watch status ("Watching", "Plan to Watch", "Completed").
-
-tags (string, optional): Comma-separated custom tags.
-
-Success Response (201 Created):
-{
-  "status": "success",
-  "data": {
-    "id": "b3b1c2d4-5678-4abc-9def-1234567890ab",
-    "anime_id": 52991,
-    "title": "Frieren: Beyond Journey's End",
-    "status": "Plan to Watch"
-  }
-}
-{
-  "status": "success",
-  "source": "mediastack",
-  "data": [
-    {
-      "title": "New Simulcast Lineup Announced for Upcoming Season",
-      "description": "Streaming platforms reveal regional availability...",
-      "source": "Anime News Network",
-      "published_at": "2026-12-10T14:30:00+00:00",
-      "url": "https://example.com/article",
-      "image": "https://example.com/thumb.jpg"
-    }
-  ]
-}
-
-
-5.3 GET /api/watchlist
-
-Retrieves all saved watchlist entries from the Supabase watchlists table, ordered by newest first (created_at DESC).
-
-Query Parameters: None.
-
-Success Response (200 OK):
-{
-  "status": "success",
-  "data": [
-    {
-      "id": "b3b1c2d4-5678-4abc-9def-1234567890ab",
-      "anime_id": 52991,
-      "title": "Frieren: Beyond Journey's End",
-      "studio": "Madhouse",
-      "score": 9.31,
-      "image_url": "https://cdn.myanimelist.net/images/anime/1015/138006l.webp",
-      "status": "Plan to Watch",
-      "tags": "Adventure, Drama",
-      "created_at": "2026-12-11T18:00:00.000Z"
-    }
-  ]
-}
-
-
-# POST /api/watchlist
-
-Inserts a new anime bookmark or custom entry into the Supabase watchlists table.
-Request Body (application/json):
-anime_id (number, required): MyAnimeList ID (or generated integer for manual entries).
-title (string, required): Title of the animated series/film.
-studio (string, optional): Primary animation studio.
-score (number | null, optional): Rating score.
-image_url (string, optional): Poster image URL. 
-status (string, optional): Watch status ("Watching", "Plan to Watch", "Completed").
-tags (string, optional): Comma-separated custom tags.
-
-Success Response (201 Created):
-{
-  "status": "success",
-  "data": {
-    "id": "b3b1c2d4-5678-4abc-9def-1234567890ab",
-    "anime_id": 52991,
-    "title": "Frieren: Beyond Journey's End",
-    "status": "Plan to Watch"
-  }
-}
-
 - Error Response (400 Bad Request): Returned if anime_id or title is missing.
 
 # DELETE /api/watchlist
